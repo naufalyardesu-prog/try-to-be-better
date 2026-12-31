@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Try to be better</title>
+<meta name="description" content="Pencatat amalan harian dengan EXP: shalat lima waktu, sunnah, Al-Qur'an, dzikir, puasa, dan amalan produktif.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08171c">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Try to be better">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="96x96" href="/ikon/96.png">
+<link rel="apple-touch-icon" href="/ikon/180.png">
+<link rel="preload" as="font" type="font/woff2" href="/font/jakarta.woff2" crossorigin>
+<link rel="stylesheet" href="/gaya.css">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="/ikon/buka-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="/ikon/buka-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width:420px) and (device-height:912px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="/ikon/buka-1260x2736.png">
+<script defer src="/data.js"></script>
+<script defer src="/gambar.js"></script>
+<script defer src="/ikon.js"></script>
+<script defer src="/inti.js"></script>
+<script defer src="/app.js"></script>
+<script defer src="/pangkat.js"></script>
+<script defer src="/performa.js"></script>
+<script defer src="/pengingat.js"></script>
+<script defer src="/atur.js"></script>
+<script defer src="/awan.js"></script>
+</head>
+<body>
+<div id="depan" role="dialog" aria-label="Halaman depan">
+  <div class="wadah"><div class="tokoh" id="pg-depan"></div></div>
+  <div class="kotak">
+    <div id="dp-a">
+      <h1>Try to be better</h1>
+      <p id="dp-p">Yang paling dicintai Allah itu yang rutin, walau sedikit.</p>
+      <small id="dp-s">HR. Bukhari 6464</small>
+      <button class="tb" id="b-mulai" data-m=".1"><span id="t-mulai">Mulai</span></button>
+    </div>
+    <div id="dp-b" hidden></div>
+  </div>
+</div>
+<div class="atap"></div>
+<div id="app">
+  <header><h1 id="judul"></h1><p id="h-p"><span id="h-hij"></span><span id="h-mas"></span></p></header>
+  <main>
+    <section class="tab" id="t-beranda" aria-label="Beranda">
+      <div class="kr">
+        <div class="pangkat"><button class="saldo" id="lv" data-buka="exp" data-m=".03"><span class="cap" id="tk-n"></span><span class="hr"><b class="num" id="tk-h">0</b><span>hari<br>istiqomah</span></span><span class="pj"><i id="tk-p"></i></span><small id="strip"></small><small class="num"><b id="s-exp">0</b> EXP</small></button><div class="tokoh" id="pg-beranda" aria-hidden="true"></div></div>
+        <div class="lima" id="lima"></div>
+        <div class="hero" id="hero">
+          <div class="kaki">
+            <div class="jud"><div><h2 class="num" id="hr-n"></h2><p id="hr-s"></p></div><span class="cap" id="hr-c"></span></div>
+            <div id="hr-r"></div>
+            <div class="ket"><span><b class="num" id="k-w"></b>Wajib</span><span><b class="num" id="k-s"></b>Sunnah</span><span><b class="num" id="n-exp"></b>EXP hari ini</span></div>
+          </div>
+        </div>
+        <div class="g" id="ajak" hidden></div>
+        <div class="g susul" id="susul" hidden></div>
+      </div>
+      <div class="kn2">
+        <div class="jd"><h2>Pas buat jam ini</h2></div>
+        <div id="deret" class="daftar"></div>
+        <div class="jd"><h2>Produktif hari ini</h2></div>
+        <div class="daftar"><button class="brs cari" data-buka="produktif" data-m=".02"><span class="mk"><svg class="ik" aria-hidden="true"><use href="#i-tambah"/></svg></span><span class="nm"><b>Barusan ngerjain apa?</b><small>Belajar, kerja, ngajar, bantu orang</small></span><span class="xp">Catat</span></button><div id="logs" class="daftar"></div></div>
+      </div>
+    </section>
+    <section class="tab" id="t-amalan" aria-label="Amalan" hidden>
+      <label class="pil tglp"><svg class="ik" aria-hidden="true"><use href="#i-kalender"/></svg><span id="am-j"></span><input type="date" id="am-tgl" aria-label="Pilih tanggal lain"></label>
+      <div class="tgls" id="tgls"></div>
+      <label class="g sk"><span><b>Lagi udzur</b><small>Sakit atau safar, runtutannya ga putus. HR.&nbsp;Bukhari&nbsp;2996</small></span><input type="checkbox" role="switch" id="am-uz"></label>
+      <div class="chips" id="chips"></div>
+      <div id="daftar"></div>
+    </section>
+    <section class="tab" id="t-performa" aria-label="Performa" hidden></section>
+    <section class="tab" id="t-pengingat" aria-label="Pengingat" hidden></section>
+    <section class="tab" id="t-atur" aria-label="Atur" hidden></section>
+  </main>
+</div>
+<nav id="nav" aria-label="Menu utama"></nav>
+<dialog id="lembar"><div id="isi"></div></dialog>
+<div id="kabar" role="status"></div>
+<div id="masuk" role="alert"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+</body>
+</html>

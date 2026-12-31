@@ -1,0 +1,72 @@
+{
+ "name": "Try to be better",
+ "short_name": "Try to be better",
+ "description": "Pencatat amalan harian dengan EXP, dari shalat lima waktu sampai sunnah.",
+ "lang": "id",
+ "id": "/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#3e7480",
+ "theme_color": "#08171c",
+ "categories": [
+  "lifestyle",
+  "productivity"
+ ],
+ "icons": [
+  {
+   "src": "/ikon/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/ikon/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/ikon/maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Catat amalan produktif",
+   "short_name": "Produktif",
+   "url": "/?buka=produktif",
+   "icons": [
+    {
+     "src": "/ikon/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Baca Al-Qur'an",
+   "short_name": "Tilawah",
+   "url": "/?buka=tilawah",
+   "icons": [
+    {
+     "src": "/ikon/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Performa minggu ini",
+   "short_name": "Performa",
+   "url": "/?tab=performa",
+   "icons": [
+    {
+     "src": "/ikon/192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

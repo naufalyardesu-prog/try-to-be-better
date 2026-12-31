@@ -1,0 +1,17 @@
+{
+  "name": "try-to-be-better",
+  "private": true,
+  "type": "module",
+  "description": "Pencatat amalan harian dengan EXP. Tampilan di Vercel, catatan di Google Sheets.",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.188.0",
+    "web-push": "3.6.7"
+  },
+  "scripts": {
+    "build": "node alat/bangun.mjs"
+  }
+}

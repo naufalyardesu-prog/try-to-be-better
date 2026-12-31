@@ -1,0 +1,15 @@
+node_modules/
+kirim/
+uji/foto/
+uji/*.png
+uji/*_lama*
+uji/inti_mentah.js
+uji/layar.html
+.env*
+.vercel
+public/tokoh.js
+kirim-claude/
+kirim-claude.json
+uji/baru/
+__pycache__/
+uji/film/
