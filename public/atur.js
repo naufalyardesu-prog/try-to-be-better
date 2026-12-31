@@ -58,7 +58,7 @@ const atur = () => {
   <div class="g waktu">${AMALAN.filter(a => a.t !== 'shalat').map(a => `<div class="of"><label for="of-${a.id}">${a.n} <small>${a.hanya === 'jumat' ? 'tiap Jumat' : a.hanya === 'ramadan' ? 'saat Ramadan' : ''}</small></label><input type="checkbox" role="switch" id="of-${a.id}" data-of="${a.id}"${S.set.off.includes(a.id) ? '' : ' checked'}></div>`).join('')}</div>
   ${saklar('s-polos', '', 'Tokoh tanpa wajah', 'Mata, alis, dan mulutnya dihilangin', S.set.polos)}${saklar('s-depan', '', 'Tampilkan halaman depan', 'Tiap aplikasi dibuka', S.set.depan)}${saklar('s-bunyi', '', 'Bunyi lonceng', 'Pas masuk waktu shalat', S.set.bunyi)}
   <div class="g bagian"><h3>Cadangan</h3><p>${DI_CLAUDE ? 'Nanti pas pindah ke versi Vercel: salin di sini, terus tempel di sana.' : 'Pindahan dari versi yang di Claude? Di sana ketuk Salin, terus tempel di sini.'}</p><div class="dua"><button class="tb dua" data-salincad>Salin</button><button class="tb dua" data-tempel>Tempel</button></div><div class="dua"><button class="tb dua" data-json>Simpan file</button><label class="tb dua" style="cursor:pointer">Buka file<input type="file" id="f-pulih" accept=".json,application/json" style="position:absolute;opacity:0;width:1px;height:1px"></label></div><button class="tb dua" data-csv>Unduh CSV</button><button class="teks bh" data-kosongkan>Hapus semua catatan</button></div>
-  <div class="g bagian"><h3>Sumber</h3><p>Awal bulan hijriah ikut Kalender Hijriah Indonesia 2027 dari Kemenag. Terjemah hadits di sini disingkat maknanya, bukan lafal lengkap, jadi buat dijadikan rujukan buka kitabnya sesuai nomor yang tertulis.</p></div>`;
+  <div class="g bagian"><h3>Sumber</h3><p>Awal bulan hijriah ikut Kalender Hijriah Indonesia 2027 dari Kemenag. Terjemah hadits di sini disingkat maknanya, bukan lafal lengkap, jadi buat dijadikan rujukan buka kitabnya sesuai nomor yang tertulis. Lafaz dzikirnya udah dicocokin huruf dan harakatnya ke kitab yang disebut di tiap bacaan.</p>${DI_CLAUDE ? '' : "<p>Mushafnya cetakan Madinah 1421 H, riwayat Hafsh dari Ashim. Hurufnya dari Kompleks Percetakan Al-Qur'an Raja Fahd, dipakai apa adanya tanpa diubah.</p>"}</div>`;
 };
 
 /* ---------- pindah tab dan klik ---------- */
@@ -69,7 +69,7 @@ const pindah = (t, atas = 1) => {
   if (t === 'amalan') { const a = $('#tgls [aria-pressed=true]'); if (a) $('#tgls').scrollLeft = a.offsetLeft - $('#tgls').clientWidth / 2 + 25; }
 };
 document.addEventListener('click', e => {
-  const b = e.target.closest?.('button,[data-tutup]'); if (!b) return; const d = b.dataset, k = kDari(b);
+  const b = e.target.closest?.('button,[data-tutup]'); if (!b) return; const d = b.dataset; if (d.bc) return aksiBaca(d.bc, b); const k = kDari(b);
   if ('tutup' in d) tutup();
   else if (d.tab) { if (d.tab === 'amalan') K = kini().k; pindah(d.tab); getar(); }
   else if (d.buka) { if (d.buka === 'produktif') $('#isi').dataset.kk = TAB === 'amalan' ? K : kini().k; buka(d.buka, d.buka === 'produktif' ? (TAB === 'amalan' ? K : kini().k) : k); }
@@ -80,8 +80,6 @@ document.addEventListener('click', e => {
   else if (d.aksi) { aksi(d.aksi, k, b); if (L.open) segarLembar(); }
   else if (d.kurang) { const x = info(d.kurang, k), v = S.hari[k]?.a[d.kurang] || 0; if (v) ubah(k, d.kurang, Math.max(0, v - langkah(x)), b); if (L.open) segarLembar(); }
   else if (d.lompat) { const [i, n] = d.lompat.split(':'); ubah(k, i, Math.min(PETA[i].max, (S.hari[k]?.a[i] || 0) + +n), b); segarLembar(); }
-  else if (d.tasbih) { const i = d.tasbih, m = PETA[i].max, v = (S.hari[k]?.a[i] || 0) + 1; ubah(k, i, v, b); $('b', b).textContent = v; $('.is', b).setAttribute('stroke-dashoffset', 100 - Math.min(100, 100 * v / m)); catStruk(); if (v === m) kabar(`${m} kali. Beres.`); }
-  else if (d.nol) { ubah(k, d.nol, 0); segarLembar(); }
   else if (d.hari) { K = d.hari; if (TAB !== 'amalan') pindah('amalan'); else { const s = $('#tgls').scrollLeft; amalan(); cat(); $('#tgls').scrollLeft = s; } }
   else if (d.grup) { GR = d.grup; const s = $('#chips').scrollLeft; amalan(); cat(); $('#chips').scrollLeft = s; const t = $('#tgls [aria-pressed=true]'); if (t) $('#tgls').scrollLeft = t.offsetLeft - $('#tgls').clientWidth / 2 + 25; }
   else if (d.cepat) { const t = $('#p-t'); t.value = d.cepat + ' '; draf.t = t.value; t.focus(); }

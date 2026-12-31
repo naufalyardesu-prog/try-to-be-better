@@ -6,7 +6,7 @@ from fontTools.varLib import instancer
 AKAR=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); N=sys.argv[1]+'/'; O=AKAR+'/public/font/'; os.makedirs(O,exist_ok=True)
 teks=''.join(open(AKAR+'/public/'+f,encoding='utf8').read() for f in os.listdir(AKAR+'/public') if f.endswith(('.js','.html','.css')))+open(AKAR+'/lib/otak.js',encoding='utf8').read()
 latin=set(range(0x20,0x7f))|set(range(0xa0,0x100))|{0x2013,0x2014,0x2018,0x2019,0x201c,0x201d,0x2022,0x2026,0x2212}|{ord(c) for c in teks if 0x100<=ord(c)<0x250}
-arab={ord(c) for c in teks if 0x600<=ord(c)<0x700 or ord(c)==0xfdfa}|{0x20,0x640}
+arab={ord(c) for c in teks if 0x600<=ord(c)<0x700 or ord(c)==0xfdfa}|{0x20,0x640}|set(range(0x660,0x66a))
 def buat(src,out,uni,batas=None,fitur='*'):
     f=TTFont(N+src)
     o=Options(); o.layout_features=['kern','liga','calt','ccmp','locl','mark','mkmk','tnum','lnum','init','medi','fina','isol','rlig'] if fitur=='*' else fitur; o.hinting=False; o.desubroutinize=True; o.name_IDs=[0,1,2,13,14]; o.notdef_outline=True; o.flavor='woff2'

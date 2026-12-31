@@ -2,7 +2,7 @@
 // Isinya sama dengan public/, cuma awan.js diganti claude/awan.js dan semua alamatnya jadi relatif.
 import fs from 'node:fs'; import path from 'node:path';
 const akar = path.resolve(import.meta.dirname, '..'), P = f => path.join(akar, f), keluar = P('kirim-claude'), sah = (c, t) => { if (!c) throw new Error(t); };
-const salin = ['app.js', 'atur.js', 'data.js', 'gambar.js', 'gaya.css', 'ikon.js', 'inti.js', 'pangkat.js', 'pengingat.js', 'performa.js', 'tokoh.js', 'coret', 'font', 'tokoh', 'ikon/192.png'];
+const salin = ['app.js', 'atur.js', 'baca.js', 'bacaan.js', 'mushaf.js', 'mushaf/p1.woff2', 'mushaf/p42.woff2', 'mushaf/p604.woff2', 'data.js', 'gambar.js', 'gaya.css', 'ikon.js', 'inti.js', 'pangkat.js', 'pengingat.js', 'performa.js', 'tokoh.js', 'coret', 'font', 'tokoh', 'ikon/192.png'];
 fs.mkdirSync(path.join(keluar, 'ikon'), { recursive: true });
 for (const f of salin) fs.cpSync(P('public/' + f), path.join(keluar, f), { recursive: true });
 fs.copyFileSync(P('claude/awan.js'), path.join(keluar, 'awan.js'));

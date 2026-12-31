@@ -1,11 +1,12 @@
 'use strict';
 /* ---------- tokoh 3D: satu kanvas dipindah-pindah ke layar yang lagi kebuka ---------- */
 let PG = null, muatPG = null, GAL = 1;
-const BINGKAI = { 'pg-beranda': { y: .99, tinggi: 2.96 }, 'pg-depan': { y: .93, tinggi: 2.92 }, 'pg-galeri': { y: .96, tinggi: 2.94 }, 'pg-naik': { y: .98, tinggi: 3.02 } };
+// Alasnya berhenti di -.54, jadi bawah bingkainya -.62: utuh, masih ada napasnya
+const BINGKAI = { 'pg-beranda': { y: .92, tinggi: 3.08 }, 'pg-depan': { y: .87, tinggi: 2.98 }, 'pg-galeri': { y: .89, tinggi: 3.02 }, 'pg-naik': { y: .92, tinggi: 3.08 } };
 const bingkaiTokoh = (id, no) => { const b = BINGKAI[id]; return no > 4 ? { y: b.y + .11, tinggi: b.tinggi + .22 } : b; }; // tongkat dan cahaya di pangkat atas lebih tinggi, biar ga kepotong
 const putus = () => !R.runtun && R.awal < kini().k; // runtutannya lagi putus: tokohnya lesu
 const potretTokoh = (n, k = '') => `<img class="poster${k}" src="tokoh/${S.set.polos ? 'p' : ''}${n}.webp" width="300" height="460" alt="">`;
-const tempatTokoh = () => $('#level') ? ['pg-naik', S.set.tk] : L.open ? $('#pg-galeri') && ['pg-galeri', GAL] : !depan.hidden && !depan.classList.contains('pergi') ? ['pg-depan', pangkat(R)] : TAB === 'beranda' && ['pg-beranda', pangkat(R)];
+const tempatTokoh = () => $('#level') ? ['pg-naik', S.set.tk] : BC.open ? null : L.open ? $('#pg-galeri') && ['pg-galeri', GAL] : !depan.hidden && !depan.classList.contains('pergi') ? ['pg-depan', pangkat(R)] : TAB === 'beranda' && ['pg-beranda', pangkat(R)];
 const muatTokoh = () => muatPG ||= new Promise((ya, no) => { if (!coba(() => document.createElement('canvas').getContext('webgl2'))) return no(); const s = document.createElement('script'); s.src = 'tokoh.js'; s.onload = ya; s.onerror = no; document.head.append(s); }).then(() => { PG = new Tokoh.Panggung(); PG.saatMati = () => $$('.tokoh.idup').forEach(x => x.classList.remove('idup')); aturTokoh(); }).catch(() => {}); // tanpa WebGL, gambar diamnya tetap ada
 // Begitu udah ada catatan, halaman depan langsung nyebut runtutannya
 const kataDepan = () => { if (!R.total) return; const p = pangkat(R), x = PANGKAT[p - 1]; $('#dp-p').textContent = putus() ? 'Runtutannya putus. Mulai lagi dari shalat berikutnya.' : R.runtun ? `${R.runtun} hari istiqomah. ${R.hr[kini().k]?.f === 5 ? 'Hari ini udah lengkap.' : 'Jaga hari ini juga.'}` : 'Hari pertama. Lengkapin 5 waktunya.'; $('#dp-s').textContent = `Level ${p} ${x.n}, ${x.g}`; };

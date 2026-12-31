@@ -119,7 +119,7 @@ const awanAksi = async (a, b) => {
   else if (a === 'keluar') {
     if (!b.dataset.yakin) { b.dataset.yakin = 1; b.textContent = 'Yakin? Ketuk lagi'; return; }
     await dorong(); if (A.ep) await api('berhenti', { endpoint: A.ep }).catch(() => {}); await api('keluar').catch(() => {}); coba(async () => (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe());
-    for (const k of ['ttbb1', 'ttbb-awan', 'ttbb-ingat']) coba(() => localStorage.removeItem(k)); location.replace('/');
+    for (const k of ['ttbb1', 'ttbb-awan', 'ttbb-ingat', 'ttbb-baca']) coba(() => localStorage.removeItem(k)); location.replace('/');
   }
 };
 

@@ -15,7 +15,8 @@ tulis('lib/inti.js', `// DIBUAT OTOMATIS oleh alat/rakit.mjs dari public/data.js
 if (fs.existsSync(path.join(akar, 'apps-script/Kode.gs'))) tulis('public/kode.txt', baca('apps-script/Kode.gs'));
 
 const semua = d => fs.readdirSync(path.join(akar, d), { withFileTypes: true }).flatMap(x => x.isDirectory() ? semua(d + '/' + x.name) : [d + '/' + x.name]);
-const berkas = semua('public').filter(f => !/\/(sw\.js|kode\.txt)$|\/ikon\/(buka|512|maskable)/.test(f)).sort(), cap = createHash('sha256');
+// Dari 604 huruf mushaf, yang ikut disimpan dari awal cuma halaman 1 (basmalah), 42 (Ayat Kursi), dan 604 (tiga surat terakhir). Sisanya kesimpen pas kebuka
+const berkas = semua('public').filter(f => !/\/(sw\.js|kode\.txt)$|\/ikon\/(awal|512|maskable)|\/mushaf\/p(?!(1|42|604)\.)/.test(f)).sort(), cap = createHash('sha256');
 for (const f of berkas) cap.update(f).update(fs.readFileSync(path.join(akar, f)));
 const versi = cap.digest('hex').slice(0, 10), isi = ['/', ...berkas.map(f => f.slice(6)).filter(f => f !== '/index.html')];
 if (fs.existsSync(path.join(akar, 'public/sw.js'))) tulis('public/sw.js', baca('public/sw.js').replace(/^const VERSI = .*$/m, `const VERSI = '${versi}';`).replace(/^const ISI = .*$/m, `const ISI = ${JSON.stringify(isi)};`));

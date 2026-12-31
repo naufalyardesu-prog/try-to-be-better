@@ -11,7 +11,7 @@ const WAJIB = ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'];
 const setelan = () => ({
   kota: 'Depok', gps: null, hij: 0, kor: {}, off: AMALAN.filter(a => a.off).map(a => a.id), add: [], target: 60, nama: '', depan: 1, bunyi: 1, tk: 1, polos: 0,
   ing: { subuh: 1, dzuhur: 1, ashar: 1, maghrib: 1, isya: 1 },
-  push: { susul: 1, tahajud: 1, dzikir: 1, dhuha: 1, quran: 1, puasa: 1, rekap: 1, rapor: 1 }, qjam: 'maghrib', m: 0
+  push: { susul: 1, tahajud: 1, dzikir: 1, dhuha: 1, quran: 1, puasa: 1, rekap: 1, rapor: 1 }, qjam: 'maghrib', hal: {}, baca: {}, m: 0
 });
 // Jam pengingat: menit sebelum waktunya habis (susul), sebelum atau sesudah shalat, atau menit dari tengah malam
 const JEDA = { susul: { subuh: 25, dzuhur: 45, ashar: 45, maghrib: 20 }, jumat: 60, tahajud: 70, pagi: 25, petang: 30, dhuha: 480, puasa: 1200, rekap: 1290 };

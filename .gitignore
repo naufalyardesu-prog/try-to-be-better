@@ -8,6 +8,7 @@ uji/layar.html
 .env*
 .vercel
 public/tokoh.js
+public/mushaf/
 kirim-claude/
 kirim-claude.json
 uji/baru/

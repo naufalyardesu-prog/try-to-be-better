@@ -13,6 +13,8 @@ const IKON = {
   pasang: '<path d="M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM12 8.4v7.2M8.4 12h7.2"/>',
   rumah: '<path d="M7 3.5h10v17H7zM10.5 6h3"/><path d="M10 13.5h4M12 11.5v4"/>',
   tabel: '<path d="M4 5h16v14H4zM4 10h16M4 14.5h16M10 10v9"/>', salin: '<path d="M9 9h10.5v11H9zM15 9V4.5H4.5v11H9"/>',
+  gelap: '<circle cx="12" cy="12" r="8.2"/><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"/>',
+  mata: '<path d="M2.8 12S6.2 5.8 12 5.8 21.2 12 21.2 12 17.8 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="2.8"/>', matatutup: '<path d="M4 9.2c1.5 2.2 4.2 4.6 8 4.6s6.500-2.400 8-4.600M12 13.800v3.400M6.800 12.500l-1.900 2.800M17.200 12.500l1.900 2.800"/>',
   mundur: '<path d="M9 6h11v12H9l-5.5-6zM12.5 9.8l4.4 4.4M16.9 9.8l-4.4 4.4"/>'
 };
 
