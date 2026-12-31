@@ -2,6 +2,8 @@
 
 Pencatat amalan harian dengan EXP: shalat lima waktu, rawatib, puasa sunnah, Al-Qur'an, dzikir, tahajud, dhuha, dan amalan produktif.
 
+Buka: https://try-to-be-better-pied.vercel.app. Tiap kiriman ke `main` langsung tayang.
+
 - **Vercel** jadi rumahnya: aplikasi yang bisa dipasang di Layar Utama, jalan tanpa sinyal, dan pengirim notifikasi (`/api`).
 - **Google Apps Script + Sheets** jadi gudang catatan dan alarm tiap masuk waktu shalat.
 
@@ -55,6 +57,7 @@ python3 alat/tokoh.py        # cuma kalau tokohnya diubah: potret dan ikon
 node uji/otak.mjs            # isi dan waktu notifikasi
 node uji/server.mjs          # Vercel + Apps Script dari ujung ke ujung
 bash uji/nyala.sh && python3 uji/aplikasi.py && python3 uji/aturan.py && python3 uji/tokoh.py
+bash uji/nyala.sh && python3 uji/belakangan.py   # dipakai dulu, disambungin ke Sheets belakangan
 ```
 
 Tab di Sheet: `Harian`, `Amalan`, `Pekanan`, `Bulanan` buat dibaca dan diolah, `Notifikasi` buat ngecek telat berapa detik, `_data` (disembunyiin) catatan mentahnya.
