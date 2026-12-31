@@ -1,5 +1,5 @@
 // Service worker: aplikasi tetap kebuka tanpa sinyal, dan notifikasi tetap masuk walau aplikasinya ditutup.
-const VERSI = 'cbab2dd12d';
+const VERSI = 'bdf05c044b';
 const ISI = ["/","/app.js","/atur.js","/awan.js","/baca.js","/bacaan.js","/coret/kotak.svg","/coret/kurma.svg","/coret/latar.svg","/coret/lentera.svg","/coret/malam.svg","/coret/meja-h.svg","/coret/meja.svg","/coret/mushaf-h.svg","/coret/mushaf.svg","/coret/rumah.svg","/coret/sajadah.svg","/coret/tasbih.svg","/data.js","/font/amiri.woff2","/font/jakarta.woff2","/gambar.js","/gaya.css","/ikon.js","/ikon/180.png","/ikon/192.png","/ikon/96.png","/ikon/lencana.png","/inti.js","/manifest.webmanifest","/mushaf.js","/mushaf/p1.woff2","/mushaf/p42.woff2","/mushaf/p604.woff2","/pangkat.js","/pengingat.js","/performa.js","/tokoh.js","/tokoh/1.webp","/tokoh/2.webp","/tokoh/3.webp","/tokoh/4.webp","/tokoh/5.webp","/tokoh/6.webp","/tokoh/7.webp","/tokoh/p1.webp","/tokoh/p2.webp","/tokoh/p3.webp","/tokoh/p4.webp","/tokoh/p5.webp","/tokoh/p6.webp","/tokoh/p7.webp"];
 const HURUF = 'mushaf-1'; // halaman mushaf yang pernah kebuka. Namanya beda sendiri biar ga ikut kebuang tiap ada versi baru
 const NAMA = 'ttbb-' + VERSI, WAJIB_ADA = /^\/$|^\/(?!tokoh)[^/]+\.(js|css|webmanifest)$/;

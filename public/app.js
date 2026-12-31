@@ -189,7 +189,7 @@ const cat = () => {
   $$('[data-id]').forEach(el => {
     const id = el.dataset.id, k = kDari(el), x = info(id, k), v = S.hari[k]?.a[id] || 0, ok = beres(id, v), e = nilai(id, v, k), b = BANYAK.includes(x.t), c = $('.cek', el), s = $('.step b', el), xp = $('.xp', el);
     el.classList.toggle('ok', ok);
-    $('.nm small', el).textContent = x.t === 'shalat' ? jam(jadwal(k)[id]) + (v ? ', ' + STATUS_P[v].toLowerCase() : terkunci(id, k) ? ', belum masuk' : '') : b && v ? `${v} ${satuan(x)}, +${e} EXP` : !ok && bisaBaca(id) && sampaiMana(id, k) ? sampaiMana(id, k) : x.t === 'halaman' && s ? `+${x.x} EXP per halaman, sampai ${x.cap}` : x.t === 'kali' && s ? `+${x.x} EXP per shalat, sampai ${x.max}` : x.t === 'rakaat' && s ? `${x.s}, mulai +${x.x} EXP` : x.s || '';
+    $('.nm small', el).textContent = x.t === 'shalat' ? jam(jadwal(k)[id]) + (v ? ', ' + STATUS_P[v].toLowerCase() : terkunci(id, k) ? ', belum masuk' : '') : b && v ? `${v} ${satuan(x)}, +${e} EXP` : !ok && bisaBaca(id) && sampaiMana(id, k) ? sampaiMana(id, k) : x.t === 'halaman' && s ? `+${x.x} EXP per halaman, sampai\u00a0${x.cap}` : x.t === 'kali' && s ? `+${x.x} EXP per shalat, sampai\u00a0${x.max}` : x.t === 'rakaat' && s ? `${x.s}, mulai +${x.x} EXP` : x.s || '';
     if (s) s.textContent = v;
     if (x.t === 'shalat') { xp.hidden = !v; xp.textContent = '+' + e; }
     if (c) {
